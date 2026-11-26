@@ -73,9 +73,6 @@
 
     /* HERO */
     .hero{padding:64px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.08);color:#a5f3fc;font-size:13px;font-weight:800;letter-spacing:.02em;margin-bottom:18px}
-    .eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--neon-green);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
-    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
     .hero h1{font-size:58px;line-height:1.04;margin:0 0 12px;letter-spacing:-.025em}
     .hero h1 .grad{background:linear-gradient(135deg,#c4b5fd,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
     .hero .role{font-size:24px;margin:0 0 6px;color:var(--text);font-weight:800;letter-spacing:-.01em}
@@ -91,15 +88,15 @@
     @keyframes blink{50%{opacity:0}}
 
     .heroSide{display:flex;flex-direction:column;gap:16px}
-    .highlights{display:flex;flex-direction:column;gap:10px;border-radius:18px;padding:16px;border:1px solid rgba(34,211,238,.22);background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,211,238,.08));box-shadow:var(--shadow)}
-    .highlights .lbl{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#a5f3fc;padding:0 4px 2px}
-    .hl{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(7,11,20,.6);color:var(--text);text-decoration:none;transition:border-color .15s, transform .15s, background .15s}
-    .hl:hover,.hl:focus-visible{border-color:var(--accent2);background:rgba(34,211,238,.08);transform:translateX(4px)}
-    .hlIco{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(139,92,246,.18);color:var(--accent-soft)}
-    .hlIco svg{width:20px;height:20px}
-    .hl b{display:block;font-weight:800}
-    .hl small{display:block;color:#94a3b8;font-size:13px;margin-top:2px}
-    .hl .arr{margin-left:auto;color:var(--accent2);font-weight:900}
+    /* 3D hooded character: transparent WebGL canvas from hooded-character.js, no frame around it */
+    .entity{position:relative;height:600px}
+    .entity::before{content:"";position:absolute;inset:-12% -8%;pointer-events:none;
+      background:radial-gradient(closest-side, rgba(255,255,255,.06), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 30px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 30px);
+      -webkit-mask-image:radial-gradient(closest-side, #000 25%, transparent 78%);mask-image:radial-gradient(closest-side, #000 25%, transparent 78%)}
+    .entity canvas{position:absolute;left:-6%;top:-4%;width:112%;height:108%;pointer-events:none;
+      -webkit-mask-image:radial-gradient(ellipse 52% 64% at 50% 40%, #000 58%, transparent 100%);mask-image:radial-gradient(ellipse 52% 64% at 50% 40%, #000 58%, transparent 100%)}
 
     /* SECTIONS */
     section{padding:76px 0}
@@ -296,6 +293,7 @@
     @media (max-width:1000px){
       .hero{grid-template-columns:1fr;padding-top:40px;gap:28px}
       .hero h1{font-size:44px}
+      .entity{height:520px}
       .menuBtn{display:grid}
       nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 18px 16px;background:#0b1220;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.6);isolation:isolate}
       .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,18,32,.96)}
@@ -312,6 +310,7 @@
       .hero h1{font-size:38px}
       .hero .role{font-size:20px}
       .hero .typeLine{font-size:19px}
+      .entity{height:440px}
       .arcade{padding:26px 14px 22px}
       .arcadeHead h3{font-size:18px}
       .roadmap{padding-left:18px}.roadmap:before{left:8px}.dot{left:0}.step .box{margin-left:28px}
@@ -371,19 +370,17 @@
     <!-- HERO -->
     <section class="hero" id="home">
       <div>
-        <div class="eyebrow"><span class="live" aria-hidden="true"></span>Open to AI Engineer roles in robotics</div>
         <h1>Hi, I’m <span class="grad">Praneeth</span> 👋</h1>
         <div class="role">AI/ML Engineer — Agentic AI for Robotics</div>
         <div class="typeLine" aria-hidden="true">Building <b><span id="typewriter">AI Agents</span></b></div>
         <p class="sr-only">Building AI Agents, Robot Fleet Orchestration, LLM Applications and Game AI.</p>
 
         <p class="intro">
-          I build AI agents and systems that act in the real (and simulated) world, from robot fleet
-          orchestration to LLM apps and game AI.
+          I’m an AI/ML engineer who turns ideas into working software: LLM apps that answer questions
+          from documents, an AI fleet manager for warehouse robots, data pipelines, and browser games I design and code myself.
         </p>
 
         <div class="actions">
-          <a class="btn primary" href="#projects">See FleetMind</a>
           <!-- NOTE: the PDF in this folder is named "Praneeth_Chikile_Resume.pdf" (capital C and R). Netlify URLs are case-sensitive, so this link must match the file name exactly. -->
           <a class="btn" href="Praneeth_Chikile_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>See My Resume</a>
           <a class="btn" href="#contact">Contact Me</a>
@@ -399,13 +396,7 @@
       </div>
 
       <div class="heroSide">
-        <nav class="highlights" aria-label="Project highlights">
-          <div class="lbl">Project highlights</div>
-          <a class="hl" href="#p-fleetmind"><span class="hlIco"><svg><use href="#i-robot"/></svg></span><span><b>FleetMind</b><small>AI fleet manager for warehouse robots</small></span><span class="arr" aria-hidden="true">→</span></a>
-          <a class="hl" href="#p-pdfchat"><span class="hlIco"><svg><use href="#i-doc"/></svg></span><span><b>PDF Chat</b><small>Ask questions about any PDF (RAG)</small></span><span class="arr" aria-hidden="true">→</span></a>
-          <a class="hl" href="#p-euflights"><span class="hlIco"><svg><use href="#i-db"/></svg></span><span><b>EU Flights Pipeline</b><small>ETL into BigQuery</small></span><span class="arr" aria-hidden="true">→</span></a>
-          <a class="hl" href="#arcade"><span class="hlIco"><svg><use href="#i-play"/></svg></span><span><b>3 Playable Games</b><small>Code Killer · Res Arcana AI · Space Dodger</small></span><span class="arr" aria-hidden="true">→</span></a>
-        </nav>
+        <div class="entity" id="entity" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -417,37 +408,32 @@
       <div class="skillGrid">
         <div class="card reveal" data-skill-group>
           <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#c4b5fd"><use href="#i-brain"/></svg></div><h3>AI &amp; Agents</h3></div>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">LLMs</span><span class="chip">RAG</span>
-            <span class="chip">AI Agents</span><span class="chip">MCP</span><span class="chip">NLP</span><span class="chip">Fine-tuning</span>
-          </div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">AI Agents</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">Gemini API</span><span class="chip">SentenceTransformers</span></div>
           <p class="skillHint" aria-live="polite"></p>
         </div>
-
         <div class="card reveal" data-skill-group>
-          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#67e8f9"><use href="#i-robot"/></svg></div><h3>Robotics &amp; Systems</h3></div>
-          <div class="chips">
-            <span class="chip">VDA 5050</span><span class="chip">MQTT</span><span class="chip">Isaac Sim</span>
-            <span class="chip">Digital Twins</span><span class="chip">Fleet Dispatching</span>
-          </div>
+          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#67e8f9"><use href="#i-doc"/></svg></div><h3>ML &amp; NLP</h3></div>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">LightGBM</span><span class="chip">NLP</span><span class="chip">Fine-tuning</span><span class="chip">BERT models</span><span class="chip">spaCy</span><span class="chip">PaddleOCR</span><span class="chip">Forecasting (ARIMA, Prophet)</span></div>
           <p class="skillHint" aria-live="polite"></p>
         </div>
-
         <div class="card reveal" data-skill-group>
-          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#c4b5fd"><use href="#i-server"/></svg></div><h3>Backend</h3></div>
-          <div class="chips">
-            <span class="chip">FastAPI</span><span class="chip">WebSockets</span><span class="chip">REST APIs</span>
-            <span class="chip">Docker</span><span class="chip">Git</span>
-          </div>
+          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#c4b5fd"><use href="#i-robot"/></svg></div><h3>Robotics &amp; Systems</h3></div>
+          <div class="chips"><span class="chip">VDA 5050</span><span class="chip">MQTT</span><span class="chip">Isaac Sim</span><span class="chip">Digital Twins</span><span class="chip">Fleet Dispatching</span></div>
           <p class="skillHint" aria-live="polite"></p>
         </div>
-
         <div class="card reveal" data-skill-group>
-          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#67e8f9"><use href="#i-db"/></svg></div><h3>Data</h3></div>
-          <div class="chips">
-            <span class="chip">SQL</span><span class="chip">ETL pipelines</span><span class="chip">GCP/BigQuery</span>
-            <span class="chip">FAISS</span><span class="chip">Tableau</span>
-          </div>
+          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#67e8f9"><use href="#i-server"/></svg></div><h3>Backend &amp; DevOps</h3></div>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">WebSockets</span><span class="chip">REST APIs</span><span class="chip">Node.js</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Supabase</span><span class="chip">Git</span><span class="chip">Express</span><span class="chip">Render</span><span class="chip">Netlify</span><span class="chip">GitHub Pages</span></div>
+          <p class="skillHint" aria-live="polite"></p>
+        </div>
+        <div class="card reveal" data-skill-group>
+          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#c4b5fd"><use href="#i-db"/></svg></div><h3>Data</h3></div>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">ETL pipelines</span><span class="chip">GCP/BigQuery</span><span class="chip">PySpark</span><span class="chip">Dataproc</span><span class="chip">dbt</span><span class="chip">Cloud Functions</span><span class="chip">FAISS</span><span class="chip">Tableau</span></div>
+          <p class="skillHint" aria-live="polite"></p>
+        </div>
+        <div class="card reveal" data-skill-group>
+          <div class="skillHead"><div class="ic" aria-hidden="true"><svg style="color:#67e8f9"><use href="#i-play"/></svg></div><h3>Web &amp; Games</h3></div>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">Socket.io</span><span class="chip">Vite</span><span class="chip">PyScript</span><span class="chip">Streamlit</span><span class="chip">HTML &amp; CSS</span><span class="chip">WebGL</span><span class="chip">GLSL shaders</span><span class="chip">Creative coding</span></div>
           <p class="skillHint" aria-live="polite"></p>
         </div>
       </div>
@@ -474,7 +460,7 @@
           <!-- NOTE(Praneeth): the four stats and the "nearest-free-robot baseline over 10 seeded runs" note come from your brief.
                I could not find 75% / 23% / 7.3 ms in the FleetMind README or docs/details.md (there, "23%" is the LightGBM forecast accuracy gain).
                Please make sure the repo documents these numbers before recruiters click through. -->
-          <article id="p-fleetmind" class="card pcard feat fItem reveal" data-cat="ai" data-skills="Python|LLMs|AI Agents|MCP|VDA 5050|MQTT|Isaac Sim|Digital Twins|Fleet Dispatching|FastAPI|WebSockets|Docker" data-name="FleetMind">
+          <article class="card pcard feat fItem reveal" data-cat="ai" data-skills="Python|LLMs|AI Agents|MCP|VDA 5050|MQTT|Isaac Sim|Digital Twins|Fleet Dispatching|FastAPI|WebSockets|Docker|LightGBM|Render" data-name="FleetMind">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="featBadge">★ Featured</span><span class="catTag">AI &amp; Robotics</span></div>
@@ -514,7 +500,7 @@
           </article>
 
           <!-- PDF Chat -->
-          <article id="p-pdfchat" class="card pcard fItem reveal" data-cat="ai" data-skills="Python|LLMs|RAG|NLP|FAISS" data-name="PDF Chat">
+          <article class="card pcard fItem reveal" data-cat="ai" data-skills="Python|LLMs|RAG|NLP|FAISS|Gemini API|SentenceTransformers|Streamlit" data-name="PDF Chat">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="catTag">AI &amp; Robotics</span></div>
@@ -546,7 +532,7 @@
           <!-- Clinical PDF Intelligence -->
           <!-- TODO(Praneeth): https://github.com/SRH-Heidelberg-University-ADSA/ClinicalEvaluation returns 404 for logged-out visitors
                (the repo is private or was moved). Make it public or remove the Code buttons. Tech chips come from your local ClinicalEvaluation folder. -->
-          <article class="card pcard fItem reveal" data-cat="ai" data-skills="Python|NLP|Fine-tuning" data-name="Clinical PDF Intelligence">
+          <article class="card pcard fItem reveal" data-cat="ai" data-skills="Python|NLP|Fine-tuning|BERT models|spaCy|PaddleOCR" data-name="Clinical PDF Intelligence">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="catTag">AI &amp; Robotics</span></div>
@@ -578,7 +564,7 @@
           <!-- EU Flights -->
           <!-- TODO(Praneeth): this repo's README is still the default dbt starter text. The description below is based on the code
                (aviation_ingest_fn, dataproc_batch_trigger_fn, spark_jobs, dbt models). Please add a real README and check the wording. -->
-          <article id="p-euflights" class="card pcard fItem reveal" data-cat="data" data-skills="Python|SQL|ETL pipelines|GCP/BigQuery" data-name="EU Flights Pipeline">
+          <article class="card pcard fItem reveal" data-cat="data" data-skills="Python|SQL|ETL pipelines|GCP/BigQuery|PySpark|Dataproc|dbt|Cloud Functions" data-name="EU Flights Pipeline">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="catTag data">Data</span></div>
@@ -609,7 +595,7 @@
         </div>
 
         <!-- ARCADE ZONE -->
-        <div id="arcade" class="arcade fItem reveal" data-cat="games" aria-labelledby="arcadeTitle">
+        <div class="arcade fItem reveal" data-cat="games" aria-labelledby="arcadeTitle">
           <div class="arcadeHead">
             <h3 id="arcadeTitle"><span class="blinkTxt">▶</span> PRESS START</h3>
             <p>GAMES · WITH THEIR OWN AI</p>
@@ -618,7 +604,7 @@
 
           <div class="cartGrid">
             <!-- Code Killer -->
-            <article class="cart pcard" data-cat="games" data-skills="WebSockets" data-name="Code Killer">
+            <article class="cart pcard" data-cat="games" data-skills="JavaScript|Three.js|Socket.io|Node.js|Vite|WebSockets|Netlify" data-name="Code Killer">
               <div class="sum">
                 <div><span class="gameTag">MULTIPLAYER · 3D</span></div>
                 <div class="screen">
@@ -654,7 +640,7 @@
             <!-- Res Arcana AI -->
             <!-- TODO(Praneeth): this repo has no README. The description is based on the code (web/src/brain/*, src/ml/neural_counter_model.py,
                  .github/workflows/train-ai.yml). The Play link is the GitHub Pages URL set as the repo's website (it returned HTTP 200). Please check both. -->
-            <article class="cart alt pcard" data-cat="games" data-skills="Python|PyTorch" data-name="Res Arcana AI">
+            <article class="cart alt pcard" data-cat="games" data-skills="Python|PyTorch|PyScript|Supabase|GitHub Actions|GitHub Pages" data-name="Res Arcana AI">
               <div class="sum">
                 <div><span class="gameTag" style="background:var(--neon-pink)">CARD GAME · VS AI</span></div>
                 <div class="screen">
@@ -688,7 +674,7 @@
             </article>
 
             <!-- Space Dodger -->
-            <article class="cart pcard" data-cat="games" data-skills="WebSockets" data-name="Space Dodger">
+            <article class="cart pcard" data-cat="games" data-skills="JavaScript|Three.js|WebSockets|Node.js|Vite|Express|Render" data-name="Space Dodger">
               <div class="sum">
                 <div><span class="gameTag" style="background:var(--neon-green)">SHOOTER · PHONE CONTROLLER</span></div>
                 <div class="screen">
@@ -908,11 +894,6 @@
       setTimeout(tick, 1600);
     })();
 
-    // Hero highlights: if a filter hid the target card, show all projects first
-    document.querySelectorAll(".highlights a").forEach(a => a.addEventListener("click", () => {
-      const t = document.querySelector(a.getAttribute("href"));
-      if (t && t.closest("[hidden]")) document.querySelector('.filters [data-filter="all"]').click();
-    }));
 
     // Project filters
     (function () {
@@ -1111,5 +1092,7 @@
       }
     });
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="assets/hooded-character.js"></script>
 </body>
 </html>
