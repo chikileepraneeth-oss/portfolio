@@ -91,20 +91,15 @@
     @keyframes blink{50%{opacity:0}}
 
     .heroSide{display:flex;flex-direction:column;gap:16px}
-    .terminal{border-radius:18px;border:1px solid var(--line);background:#070b14;box-shadow:var(--shadow), 0 0 0 1px rgba(139,92,246,.10) inset;overflow:hidden}
-    .termBar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
-    .termBar i{width:11px;height:11px;border-radius:50%;display:block}
-    .termBar i:nth-child(1){background:#f87171}.termBar i:nth-child(2){background:#fbbf24}.termBar i:nth-child(3){background:#4ade80}
-    .termBar span{margin-left:8px;color:#7d8db0;font:12px var(--mono)}
-    .termBody{padding:16px 18px 18px;font:14px/1.75 var(--mono);color:#cbd5e1;min-height:184px;white-space:pre-wrap;word-break:break-word}
-    .termBody .p{color:var(--accent-soft)}
-    .termBody .ok{color:var(--neon-green)}
-    .termBody .dim{color:#7d8db0}
-    .termBody .cur{display:inline-block;width:8px;height:1.05em;background:var(--accent2);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-    .focusBox{border-radius:18px;padding:16px 18px;border:1px solid rgba(34,211,238,.22);background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,211,238,.08));box-shadow:var(--shadow)}
-    .focusBox .lbl{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#a5f3fc;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-    .focusBox p{margin:0;color:var(--text);font-weight:700}
-    .focusBox p .sep{color:var(--accent-soft);padding:0 4px}
+    .highlights{display:flex;flex-direction:column;gap:10px;border-radius:18px;padding:16px;border:1px solid rgba(34,211,238,.22);background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,211,238,.08));box-shadow:var(--shadow)}
+    .highlights .lbl{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#a5f3fc;padding:0 4px 2px}
+    .hl{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(7,11,20,.6);color:var(--text);text-decoration:none;transition:border-color .15s, transform .15s, background .15s}
+    .hl:hover,.hl:focus-visible{border-color:var(--accent2);background:rgba(34,211,238,.08);transform:translateX(4px)}
+    .hlIco{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(139,92,246,.18);color:var(--accent-soft)}
+    .hlIco svg{width:20px;height:20px}
+    .hl b{display:block;font-weight:800}
+    .hl small{display:block;color:#94a3b8;font-size:13px;margin-top:2px}
+    .hl .arr{margin-left:auto;color:var(--accent2);font-weight:900}
 
     /* SECTIONS */
     section{padding:76px 0}
@@ -319,7 +314,6 @@
       .hero .typeLine{font-size:19px}
       .arcade{padding:26px 14px 22px}
       .arcadeHead h3{font-size:18px}
-      .termBody{font-size:12.5px;min-height:170px}
       .roadmap{padding-left:18px}.roadmap:before{left:8px}.dot{left:0}.step .box{margin-left:28px}
       .filters{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:2px;padding:5px}
       .filters button{padding:9px 10px;font-size:13px;white-space:nowrap}
@@ -405,18 +399,13 @@
       </div>
 
       <div class="heroSide">
-        <div class="terminal" role="img" aria-label="Terminal: fleetmind dispatch --robots 5, result: 159 orders per day, late orders down 75 percent">
-          <div class="termBar" aria-hidden="true"><i></i><i></i><i></i><span>~/fleetmind — zsh</span></div>
-          <div class="termBody" id="term" aria-hidden="true"><span class="p">$</span> fleetmind dispatch --robots 5
-<span class="dim">› connecting 5 robots · VDA 5050 over MQTT</span>
-<span class="dim">› planning A* routes with cell bookings…</span>
-<span class="ok">✓ 159 orders/day · late orders −75%</span>
-<span class="p">$</span> <span class="cur"></span></div>
-        </div>
-        <div class="focusBox">
-          <div class="lbl"><svg width="16" height="16" aria-hidden="true"><use href="#i-robot"/></svg>Current focus</div>
-          <p>FleetMind: AI fleet manager for warehouse robots <span class="sep">·</span> VDA 5050 <span class="sep">·</span> MQTT <span class="sep">·</span> Isaac Sim</p>
-        </div>
+        <nav class="highlights" aria-label="Project highlights">
+          <div class="lbl">Project highlights</div>
+          <a class="hl" href="#p-fleetmind"><span class="hlIco"><svg><use href="#i-robot"/></svg></span><span><b>FleetMind</b><small>AI fleet manager for warehouse robots</small></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="hl" href="#p-pdfchat"><span class="hlIco"><svg><use href="#i-doc"/></svg></span><span><b>PDF Chat</b><small>Ask questions about any PDF (RAG)</small></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="hl" href="#p-euflights"><span class="hlIco"><svg><use href="#i-db"/></svg></span><span><b>EU Flights Pipeline</b><small>ETL into BigQuery</small></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="hl" href="#arcade"><span class="hlIco"><svg><use href="#i-play"/></svg></span><span><b>3 Playable Games</b><small>Code Killer · Res Arcana AI · Space Dodger</small></span><span class="arr" aria-hidden="true">→</span></a>
+        </nav>
       </div>
     </section>
 
@@ -485,7 +474,7 @@
           <!-- NOTE(Praneeth): the four stats and the "nearest-free-robot baseline over 10 seeded runs" note come from your brief.
                I could not find 75% / 23% / 7.3 ms in the FleetMind README or docs/details.md (there, "23%" is the LightGBM forecast accuracy gain).
                Please make sure the repo documents these numbers before recruiters click through. -->
-          <article class="card pcard feat fItem reveal" data-cat="ai" data-skills="Python|LLMs|AI Agents|MCP|VDA 5050|MQTT|Isaac Sim|Digital Twins|Fleet Dispatching|FastAPI|WebSockets|Docker" data-name="FleetMind">
+          <article id="p-fleetmind" class="card pcard feat fItem reveal" data-cat="ai" data-skills="Python|LLMs|AI Agents|MCP|VDA 5050|MQTT|Isaac Sim|Digital Twins|Fleet Dispatching|FastAPI|WebSockets|Docker" data-name="FleetMind">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="featBadge">★ Featured</span><span class="catTag">AI &amp; Robotics</span></div>
@@ -525,7 +514,7 @@
           </article>
 
           <!-- PDF Chat -->
-          <article class="card pcard fItem reveal" data-cat="ai" data-skills="Python|LLMs|RAG|NLP|FAISS" data-name="PDF Chat">
+          <article id="p-pdfchat" class="card pcard fItem reveal" data-cat="ai" data-skills="Python|LLMs|RAG|NLP|FAISS" data-name="PDF Chat">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="catTag">AI &amp; Robotics</span></div>
@@ -589,7 +578,7 @@
           <!-- EU Flights -->
           <!-- TODO(Praneeth): this repo's README is still the default dbt starter text. The description below is based on the code
                (aviation_ingest_fn, dataproc_batch_trigger_fn, spark_jobs, dbt models). Please add a real README and check the wording. -->
-          <article class="card pcard fItem reveal" data-cat="data" data-skills="Python|SQL|ETL pipelines|GCP/BigQuery" data-name="EU Flights Pipeline">
+          <article id="p-euflights" class="card pcard fItem reveal" data-cat="data" data-skills="Python|SQL|ETL pipelines|GCP/BigQuery" data-name="EU Flights Pipeline">
             <span class="glow" aria-hidden="true"></span>
             <div class="sum">
               <div class="pTop"><span class="catTag data">Data</span></div>
@@ -620,11 +609,11 @@
         </div>
 
         <!-- ARCADE ZONE -->
-        <div class="arcade fItem reveal" data-cat="games" aria-labelledby="arcadeTitle">
+        <div id="arcade" class="arcade fItem reveal" data-cat="games" aria-labelledby="arcadeTitle">
           <div class="arcadeHead">
             <h3 id="arcadeTitle"><span class="blinkTxt">▶</span> PRESS START</h3>
             <p>GAMES · WITH THEIR OWN AI</p>
-            <div class="insert" aria-hidden="true">INSERT COIN ● CREDITS 02</div>
+            <div class="insert" aria-hidden="true">INSERT COIN ● CREDITS 03</div>
           </div>
 
           <div class="cartGrid">
@@ -694,6 +683,40 @@
                 <div class="linkRow">
                   <a class="pbtn" href="https://chikileepraneeth-oss.github.io/res-arcana-ai/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>PLAY</a>
                   <a class="pbtn ghost" href="https://github.com/chikileepraneeth-oss/res-arcana-ai" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>CODE</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Space Dodger -->
+            <article class="cart pcard" data-cat="games" data-skills="WebSockets" data-name="Space Dodger">
+              <div class="sum">
+                <div><span class="gameTag" style="background:var(--neon-green)">SHOOTER · PHONE CONTROLLER</span></div>
+                <div class="screen">
+                  <p class="gtitle">SPACE DODGER</p>
+                  <div class="gsub">TILT TO STEER · TAP TO FIRE</div>
+                </div>
+                <p>Semi-3D space shooter on your PC, steered by tilting your iPhone. Scan a QR code and play.</p>
+                <div class="techs"><span class="tech">Three.js</span><span class="tech">WebSockets</span><span class="tech">Node.js</span><span class="tech more">+2</span></div>
+                <div class="foot">
+                  <div class="linkRow">
+                    <a class="pbtn" href="https://space-dodger-b8lc.onrender.com/" target="_blank" rel="noopener" aria-label="Play Space Dodger in the browser (may take about 50 seconds to wake up)"><svg><use href="#i-play"/></svg>PLAY</a>
+                    <a class="pbtn ghost" href="https://github.com/chikileepraneeth-oss/space-dodger" target="_blank" rel="noopener" aria-label="Space Dodger code on GitHub"><svg><use href="#i-gh"/></svg>CODE</a>
+                  </div>
+                  <button type="button" class="moreBtn" aria-expanded="false" aria-controls="d-spacedodger"><span class="hv">HOVER: INFO</span><span class="tp">INFO</span> +</button>
+                </div>
+              </div>
+              <div class="details" id="d-spacedodger">
+                <div class="dHead"><h4>SPACE DODGER</h4><button type="button" class="closeBtn" aria-label="Close details">×</button></div>
+                <p>The PC renders the game and an iPhone is the controller: the gyroscope steers, the touchscreen fires. Pairing is a QR code, and a WebSocket relay links the two.</p>
+                <ul>
+                  <li>Waves every 30 seconds with tougher enemies, and a boss every 5th wave</li>
+                  <li>Power-up crystals, Nova torpedoes, tilt calibration and auto-pause on disconnect</li>
+                  <li>One Node.js service on Render hosts the game, the controller and the relay</li>
+                </ul>
+                <div class="techs"><span class="tech">JavaScript</span><span class="tech">Three.js</span><span class="tech">WebSockets</span><span class="tech">Node.js</span><span class="tech">Vite</span></div>
+                <div class="linkRow">
+                  <a class="pbtn" href="https://space-dodger-b8lc.onrender.com/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>PLAY</a>
+                  <a class="pbtn ghost" href="https://github.com/chikileepraneeth-oss/space-dodger" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>CODE</a>
                 </div>
               </div>
             </article>
@@ -885,44 +908,11 @@
       setTimeout(tick, 1600);
     })();
 
-    // Hero terminal typing
-    (function () {
-      const term = document.getElementById("term");
-      if (!term || reduceMotion) return;
-      const finalHTML = term.innerHTML;
-      const steps = [
-        { html: '<span class="p">$</span> ', type: "fleetmind dispatch --robots 5", after: "\n" },
-        { html: '<span class="dim">› connecting 5 robots · VDA 5050 over MQTT</span>\n', delay: 450 },
-        { html: '<span class="dim">› planning A* routes with cell bookings…</span>\n', delay: 650 },
-        { html: '<span class="ok">✓ 159 orders/day · late orders −75%</span>\n', delay: 900 },
-        { html: '<span class="p">$</span> <span class="cur"></span>', delay: 300 }
-      ];
-      let out = "";
-      term.innerHTML = '<span class="cur"></span>';
-      let i = 0;
-      function next() {
-        if (i >= steps.length) { term.innerHTML = finalHTML; return; }
-        const s = steps[i++];
-        if (s.type) {
-          out += s.html;
-          let c = 0;
-          (function typeChar() {
-            if (c <= s.type.length) {
-              term.innerHTML = out + s.type.slice(0, c) + '<span class="cur"></span>';
-              c++;
-              setTimeout(typeChar, 55 + Math.random() * 50);
-            } else { out += s.type + s.after; setTimeout(next, 350); }
-          })();
-        } else {
-          setTimeout(() => {
-            out += s.html;
-            term.innerHTML = out + (i < steps.length ? '<span class="cur"></span>' : "");
-            next();
-          }, s.delay);
-        }
-      }
-      setTimeout(next, 700);
-    })();
+    // Hero highlights: if a filter hid the target card, show all projects first
+    document.querySelectorAll(".highlights a").forEach(a => a.addEventListener("click", () => {
+      const t = document.querySelector(a.getAttribute("href"));
+      if (t && t.closest("[hidden]")) document.querySelector('.filters [data-filter="all"]').click();
+    }));
 
     // Project filters
     (function () {
